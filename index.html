@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Couple Tour</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ff9aa8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bw:min(92vw,440px);
+ --bg:#f3ecff;--card:#ffffff;--ink:#35214a;--muted:#7d6b92;--line:#e2d4f5;
+ --accent:#ff4d7e;--accent2:#ff7a59;--sun:#ffb02e;
+ --g1:#c9eeb0;--g2:#bde7a2;--tree:#a9d98d;--w1:#8ed6f5;--w2:#6cc3ee;
+ --h1:#ff9aa8;--h2:#ffc47a;--h3:#ffe9b0;--hill1:#8fd37d;--hill2:#6fc06a;--htxt:#4a1d3f;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{
+ --bg:#170f24;--card:#241a36;--ink:#f4eaff;--muted:#a898c0;--line:#3c2d57;
+ --accent:#ff6a93;--g1:#27402c;--g2:#2d4a33;--tree:#1f3524;--w1:#1d4a6b;--w2:#245a7f;
+ --h1:#6a2f8f;--h2:#e0587c;--h3:#ffb36b;--hill1:#2a5a3a;--hill2:#1f4a30;--htxt:#fff2f6}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Fredoka","Nunito","Segoe UI",system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 12px 26px}
+section{width:var(--bw);display:flex;flex-direction:column;gap:10px}
+[hidden]{display:none!important}
+button{font-family:inherit;color:inherit}
+
+/* hero */
+.hero{position:relative;height:230px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,var(--h1) 0%,var(--h2) 55%,var(--h3) 100%);text-align:center;padding-top:24px}
+.hero h1{margin:0;font-size:42px;font-weight:700;letter-spacing:.5px;color:var(--htxt);position:relative;z-index:2;line-height:1}
+.hero p{margin:6px 0 0;font-size:15px;color:var(--htxt);opacity:.85;position:relative;z-index:2}
+.sun{position:absolute;left:50%;bottom:30px;width:130px;height:130px;margin-left:-65px;border-radius:50%;background:#fff6cf;box-shadow:0 0 0 16px rgba(255,255,255,.22),0 0 0 36px rgba(255,255,255,.12)}
+.hill{position:absolute;bottom:-70px;width:70%;height:150px;border-radius:50%}
+.hill.l{left:-18%;background:var(--hill2)}.hill.r{right:-18%;background:var(--hill1);bottom:-80px}
+.walkers{position:absolute;left:50%;bottom:22px;font-size:40px;margin-left:-26px;z-index:3;animation:bob 1.6s ease-in-out infinite;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.big{border:0;border-radius:16px;padding:14px 18px;font-size:19px;font-weight:600;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;cursor:pointer;box-shadow:0 6px 0 rgba(160,30,70,.35);transition:transform .08s,box-shadow .08s}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(160,30,70,.35)}
+.total{text-align:center;color:var(--muted);font-size:14px;margin:0}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lv{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:8px 6px 7px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:84px;text-align:center}
+.lv b{font-size:22px;line-height:1.1}
+.lv small{font-size:11px;color:var(--muted);line-height:1.2}
+.lv .st{font-size:12px;letter-spacing:1px;color:var(--sun);min-height:15px}
+.lv:disabled{opacity:.45;cursor:not-allowed}
+.lv.cur{border-color:var(--accent)}
+.lv:not(:disabled):active{transform:scale(.96)}
+
+/* game */
+.top{display:flex;align-items:center;gap:8px}
+.ib{width:42px;height:42px;border-radius:13px;border:2px solid var(--line);background:var(--card);font-size:19px;cursor:pointer;flex:none}
+.ib:active{background:var(--line)}
+.ttl{flex:1;text-align:center;line-height:1.15}
+.ttl b{font-size:18px;display:block}
+.ttl span{font-size:12px;color:var(--muted)}
+.chips{display:flex;gap:8px}
+.chip{flex:1;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:5px 8px;text-align:center;font-size:15px;font-weight:500;white-space:nowrap}
+.chip small{display:block;font-size:10.5px;color:var(--muted);font-weight:400;line-height:1}
+.bar{height:9px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:6px;transition:width .15s}
+.bar.low i{background:#e53935}
+#board{--n:9;--cs:calc(var(--bw) / var(--n));position:relative;width:var(--bw);aspect-ratio:1;display:grid;grid-template-columns:repeat(var(--n),1fr);border:3px solid var(--line);border-radius:18px;overflow:hidden;touch-action:none;user-select:none;background:var(--g1)}
+.c{display:flex;align-items:center;justify-content:center;font-size:calc(var(--cs)*.62);line-height:1;position:relative}
+.c.a{background:var(--g1)}.c.b{background:var(--g2)}
+.c i{font-style:normal;display:block}
+.c.tree{background:var(--tree);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.c.water{background:linear-gradient(110deg,var(--w1),var(--w2),var(--w1));background-size:220% 100%;animation:drift 5s linear infinite}
+.c.water i{opacity:.5;font-size:.8em}
+@keyframes drift{to{background-position:-220% 0}}
+.c.bridge{background:repeating-linear-gradient(90deg,#c9945a 0 7px,#a87442 7px 9px);box-shadow:inset 0 6px 0 var(--w2),inset 0 -6px 0 var(--w2)}
+.c.place i{animation:pulse 1.8s ease-in-out infinite;filter:drop-shadow(0 0 5px rgba(255,176,46,.9))}
+@keyframes pulse{50%{transform:scale(1.14)}}
+.c.done i{opacity:.35;animation:none;filter:none}
+.c.done::after{content:"✓";position:absolute;right:2px;top:0;font-size:calc(var(--cs)*.32);color:var(--accent);font-weight:700}
+.c.snake i{animation:wig 1.1s ease-in-out infinite}
+@keyframes wig{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.c.key i,.c.heart i{animation:pulse 1.2s ease-in-out infinite}
+.c.portal i{animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pl{position:absolute;left:0;top:0;width:calc(100% / var(--n));height:calc(100% / var(--n));display:flex;align-items:center;justify-content:center;font-size:calc(var(--cs)*.72);line-height:1;transition:transform .11s ease-out;pointer-events:none;z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.pl.hurt{animation:hurt .4s}
+@keyframes hurt{0%,100%{filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}30%{filter:drop-shadow(0 0 8px #f00) brightness(1.4)}}
+#board.shake{animation:shake .25s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#board.bonk{animation:bonk .12s}
+@keyframes bonk{50%{transform:scale(.99)}}
+.fl{position:absolute;z-index:4;pointer-events:none;font-weight:700;font-size:calc(var(--cs)*.45);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);transform:translateX(-50%);white-space:nowrap;animation:fl .9s ease-out forwards}
+@keyframes fl{to{transform:translate(-50%,-34px);opacity:0}}
+#msg{min-height:50px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:9px 12px;font-size:15px;text-align:center;display:flex;align-items:center;justify-content:center}
+.pad{display:grid;grid-template-columns:repeat(3,72px);grid-template-rows:repeat(2,58px);gap:8px;justify-content:center;margin-top:2px}
+.pad button{font-size:22px;border:2px solid var(--line);background:var(--card);border-radius:16px;cursor:pointer;touch-action:none;box-shadow:0 4px 0 var(--line)}
+.pad button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.pad .u{grid-column:2}.pad .l{grid-row:2;grid-column:1}.pad .d{grid-row:2;grid-column:2}.pad .r{grid-row:2;grid-column:3}
+
+/* end overlay */
+#end{position:fixed;inset:0;background:rgba(22,8,34,.62);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20;overflow:hidden}
+.card{position:relative;background:var(--card);border-radius:24px;padding:24px 22px 20px;width:min(92vw,360px);text-align:center;animation:pop .3s ease-out;z-index:2}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.card h2{margin:0 0 4px;font-size:28px}
+.card p{margin:6px 0;color:var(--muted);font-size:15px}
+.stars{font-size:38px;letter-spacing:4px;color:var(--sun);margin:4px 0}
+.stars s{text-decoration:none;color:var(--line)}
+.acts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.acts .big{font-size:17px;padding:12px}
+.acts .alt{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.cf{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards;z-index:1}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+.dev{margin-top:4px;text-align:center;font-size:13px;color:var(--muted)}
+.dev b{display:inline-block;margin-top:5px;padding:7px 16px;border-radius:999px;background:var(--sun);color:#3a2200;font-size:14px;font-weight:600;box-shadow:0 0 0 3px var(--line)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="menu">
+ <div class="hero">
+  <h1>Couple Tour</h1>
+  <p>15 little adventures for two</p>
+  <div class="sun"></div><div class="hill l"></div><div class="hill r"></div>
+  <div class="walkers">👫</div>
+ </div>
+ <button class="big" id="play">Play</button>
+ <p class="total" id="total"></p>
+ <div class="levels" id="levels"></div>
+</section>
+
+<section id="game" hidden>
+ <div class="top">
+  <button class="ib" id="back" aria-label="Levels">☰</button>
+  <div class="ttl"><b id="ltitle"></b><span id="lhint"></span></div>
+  <button class="ib" id="snd" aria-label="Sound">🔊</button>
+  <button class="ib" id="rst" aria-label="Restart">↻</button>
+ </div>
+ <div class="chips">
+  <div class="chip" id="hearts"></div>
+  <div class="chip" id="places"></div>
+  <div class="chip" id="keysChip"></div>
+  <div class="chip" id="movesChip"></div>
+ </div>
+ <div class="bar" id="bar"><i id="fill"></i></div>
+ <div id="board" aria-label="Map"></div>
+ <div id="msg"></div>
+ <div class="pad">
+  <button class="u" aria-label="Up">▲</button><button class="l" aria-label="Left">◀</button><button class="d" aria-label="Down">▼</button><button class="r" aria-label="Right">▶</button>
+ </div>
+</section>
+
+<div id="end" hidden><div class="card"><h2 id="eh"></h2><div class="stars" id="es"></div><p id="et"></p><div class="acts" id="ea"></div></div></div>
+
+<div class="dev">Developed by<br><b>Md Yiasin Khan Riyad · Dept. of ICE</b></div>
+
+<script>
+var LV=[{"n":"Sunny Stroll","k":"Visit every place before you run out of moves.","s":9,"m":["@.#..F..M","......#..","....#....","....I#.#.",".........","........#",".C#......","....B....","........."],"opt":24,"lim":75,"lives":3},{"n":"River Crossing","k":"Water blocks you. Find the bridge 🌉","s":9,"m":["@........",".........","..M......","~~~~~b~~~",".#.H.....",".W#.....#",".........","....B#...",".......C."],"opt":25,"lim":73,"lives":3},{"n":"Snake Trail","k":"Snakes 🐍 cost a heart. Walk around them!","s":9,"m":["@.......X","..X.WX.F.",".XI......","..#.....#","X........",".........","..C...XT.","..#.....#",".##..#..."],"opt":26,"lim":68,"lives":3},{"n":"Locked Gate","k":"Find the key 🔑 to open the gate 🚪","s":9,"m":["@...#....","........K","....#B..#",".#P...#.#",".........","##G######",".....#...",".#..I...#",".F....T.."],"opt":30,"lim":75,"lives":3},{"n":"Wild River","k":"A river and snakes. Plan your route.","s":11,"m":["@......~.#.","..#....~...","...#..M~.W#","..#....~#..","..#.#..b...","..P..F.~X.C",".#...#.~.#.",".X.....~...","X...X..~...","XX.....~...",".H.....~..."],"opt":35,"lim":80,"lives":3},{"n":"Mountain Pass","k":"Key, gate and snakes together.","s":11,"m":["@......#X.F","...........","..P.....#..","......X....",".X.#.#X....",".W........K","###..M.....","#########G#",".T...X....X","....X....#B","..........."],"opt":51,"lim":110,"lives":3},{"n":"Twin Bridges","k":"Two rivers, two bridges. Mind the moves!","s":11,"m":["@...#.F~##.","..#....~#..",".#M..X.~.#.","~~~~~~b~~~~","..#....~B..","...W..X~X..",".##....b...","......T~...",".......~...",".I...X.~...",".....#.~..."],"opt":40,"lim":83,"lives":3},{"n":"Heart Hunt","k":"Pick up 💗 to heal. Snakes are everywhere.","s":11,"m":["@......#...","...L.M.###.",".X.....#...","~~~~~~b~~~~",".L...X.GWX.","C.X....#..#","X......#XI.",".KT..#.#.X.",".X.#...#...","P.....##...",".......#B.."],"opt":48,"lim":94,"lives":3},{"n":"Portal Park","k":"Step on a 🌀 to jump to its twin.","s":11,"m":["@.#XP.....#",".#......#..","....X...#..","..X.X....#.","..T.#X...F#","........X..","..#I....H.#","..O........","O......#.#C","......X.##.","...#B#.##.."],"opt":38,"lim":73,"lives":3},{"n":"Double Lock","k":"Two gates, two keys. Order matters.","s":13,"m":["@........#.WX",".#..#....#...",".....K##.#...","#M....X..#...","#..XF#...#B..","..#......#..K",".........#.X.","....X#.#.GP#.","###G#########","...H..#.##.#.",".X...#...#...","...X.I..X#...",".........#..."],"opt":54,"lim":100,"lives":3},{"n":"Snake Nest","k":"Only two hearts. Dodge the nest!","s":13,"m":["@............",".............","#X....X#.....","...C...X#....","..X.....W..PX","...X...#.....","..I..#.......",".X#..#...#...",".X.L..X#..#..","......X#.....",".T..#.....#.X",".X.#HL.....X.",".......X....M"],"opt":48,"lim":84,"lives":2},{"n":"Island Hop","k":"Rivers and portals. Think before you jump.","s":13,"m":["@..#.P#~...#.","..#....~#....",".##X..#~.....","...MX..~XB...",".....X.~..#.#","X#....C~X#...",".WX..##~F....",".......~..O.#",".#.....b..H..","~~~~~~b~~~~~~","#X....O~..#.#","...#.I#~.....",".#...#.~....."],"opt":57,"lim":97,"lives":2},{"n":"Maze Runner","k":"Dense forest, a gate and few hearts.","s":13,"m":["@....#..C#..W","...........#.","..#.K#.X.#...",".#..#.#...#.H",".......#.X#.X",".X.#...X#....",".X#....##F#.I","#P.X#.#T.###.",".#.......#.X.","#####G#######",".......#.....","...B......#..","...#....#.#.#"],"opt":74,"lim":121,"lives":2},{"n":"Storm Trail","k":"River, gate and portal. Moves are tight.","s":13,"m":["@......#.....",".#.....#PXXH.",".#O###.#.X...",".X.....##....","..#.#..#.L..#",".B.#.I.G....X","~~~~~b~~~~~~~","....#.##....#","......##....F","#..XMXX#.#..O",".L....X#T....",".#.C#..#KX...","...##.W#...#."],"opt":75,"lim":119,"lives":2},{"n":"Grand Finale","k":"Everything at once. Make it count!","s":13,"m":["@...OX~I..X.#","......~#.X...","L.X...~..X.#.","..#..B~......","######~##G###","..W.X.b.#...#","T.#K..~...#P.",".X....~...#..","##...H~..#..#","...#..~.FX...","#..X..~.XO..X",".#.M..~#...C.","..X...~.L...."],"opt":76,"lim":117,"lives":2}];
+var PL={
+P:{e:"🌳",t:"Park: you sit under a big tree and talk for hours.",h:10},
+C:{e:"☕",t:"Cafe: two warm drinks and one shared dessert.",h:15},
+B:{e:"🏖️",t:"Beach: you walk barefoot as the waves chase your feet.",h:20},
+F:{e:"🎡",t:"Fair: the ferris wheel stops at the top, what a view.",h:20},
+I:{e:"🍦",t:"Ice cream: you trade bites and laugh about nothing.",h:10},
+W:{e:"🌅",t:"Sunset point: the sky turns gold just for you two.",h:25},
+M:{e:"🏔️",t:"Mountain: you climb together and hold hands at the top.",h:25},
+T:{e:"🏕️",t:"Camp: a tiny tent and a sky full of stars.",h:20},
+H:{e:"🎈",t:"Hot air balloon: you float above the whole world.",h:30}};
+var $=function(i){return document.getElementById(i)};
+var save={unlocked:1,stars:{},best:{}};
+try{var sv=JSON.parse(localStorage.getItem("coupletour2")||"null");if(sv&&sv.unlocked)save=sv}catch(e){}
+function persist(){try{localStorage.setItem("coupletour2",JSON.stringify(save))}catch(e){}}
+
+/* sound */
+var AC=null,snd=true;
+function tone(f,d,ty,v,dl){if(!snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(dl||0);o.type=ty||"sine";o.frequency.value=f;g.gain.setValueAtTime(v||.06,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+var sfx={
+ step:function(){tone(330,.05,"triangle",.03)},
+ bonk:function(){tone(110,.08,"square",.03)},
+ place:function(){tone(523,.12);tone(659,.12,"sine",.06,.1);tone(784,.22,"sine",.06,.2)},
+ key:function(){tone(880,.1,"triangle",.06);tone(1175,.15,"triangle",.06,.09)},
+ hurt:function(){tone(160,.3,"sawtooth",.06)},
+ port:function(){tone(400,.08,"sine",.06);tone(800,.12,"sine",.06,.07)},
+ heal:function(){tone(600,.1,"sine",.06);tone(900,.18,"sine",.06,.1)},
+ win:function(){[523,659,784,1047].forEach(function(f,i){tone(f,.22,"triangle",.07,i*.12)})},
+ lose:function(){tone(300,.25,"sawtooth",.05);tone(220,.3,"sawtooth",.05,.2);tone(150,.4,"sawtooth",.05,.45)}};
+
+/* state */
+var li=0,N=9,G,x,y,seen,need,keys,moves,lives,maxL,score,over,inGame=false,portal={},cells=[],pl,lim,L;
+var board=$("board");
+
+function setMsg(s){$("msg").textContent=s}
+function key(r,c){return r*N+c}
+
+/* menu */
+function stars(n){return "★★★".slice(0,n)+"☆☆☆".slice(0,3-n)}
+function drawMenu(){
+ var h="",tot=0,i;
+ for(i=0;i<LV.length;i++){
+  var lock=i+1>save.unlocked,st=save.stars[i]||0;
+  tot+=save.best[i]||0;
+  h+='<button class="lv'+(i+1===save.unlocked?" cur":"")+'" data-i="'+i+'"'+(lock?" disabled":"")+'><b>'+(lock?"🔒":(i+1))+'</b><small>'+LV[i].n+'</small><span class="st">'+(lock?"":(st?stars(st):""))+'</span></button>';
+ }
+ $("levels").innerHTML=h;
+ $("total").textContent="Total score ⭐ "+tot;
+ $("play").textContent=save.unlocked>1||Object.keys(save.best).length?"Continue · Level "+Math.min(save.unlocked,LV.length):"Start the tour";
+ var bs=document.querySelectorAll(".lv");
+ for(i=0;i<bs.length;i++)bs[i].onclick=function(){start(+this.getAttribute("data-i"))};
+}
+function showMenu(){inGame=false;$("game").hidden=true;$("menu").hidden=false;$("end").hidden=true;drawMenu();window.scrollTo(0,0)}
+function start(i){$("menu").hidden=true;$("game").hidden=false;$("end").hidden=true;inGame=true;load(i);window.scrollTo(0,0)}
+
+/* level */
+function load(i){
+ li=i;L=LV[i];N=L.s;lim=L.lim;lives=maxL=L.lives;
+ G=L.m.map(function(r){return r.split("")});
+ seen={};need=0;keys=0;moves=0;score=0;over=false;portal={};
+ var ps=[],r,c,ch,hasKey=false;
+ for(r=0;r<N;r++)for(c=0;c<N;c++){
+  ch=G[r][c];
+  if(ch==="@"){x=c;y=r;G[r][c]="."}
+  else if(PL[ch])need++;
+  else if(ch==="O")ps.push([r,c]);
+  else if(ch==="K")hasKey=true;
+ }
+ for(r=0;r+1<ps.length;r+=2){portal[key(ps[r][0],ps[r][1])]=ps[r+1];portal[key(ps[r+1][0],ps[r+1][1])]=ps[r]}
+ $("keysChip").style.display=hasKey?"":"none";
+ build();hud();setMsg(L.k);
+ $("ltitle").textContent="Level "+(i+1)+" · "+L.n;
+ $("lhint").textContent="Collect all "+need+" places in "+lim+" moves";
+}
+function paint(r,c){
+ var ch=G[r][c],el=cells[key(r,c)],cl="c "+((r+c)%2?"a":"b"),t="";
+ if(ch==="#"){cl+=" tree";t=((r*7+c*3)%3===0)?"🌳":"🌲"}
+ else if(ch==="~"){cl+=" water";t="🌊"}
+ else if(ch==="b"){cl+=" bridge"}
+ else if(ch==="X"){cl+=" snake";t="🐍"}
+ else if(ch==="K"){cl+=" key";t="🔑"}
+ else if(ch==="G"){t="🚪"}
+ else if(ch==="O"){cl+=" portal";t="🌀"}
+ else if(ch==="L"){cl+=" heart";t="💗"}
+ else if(PL[ch]){cl+=" place"+(seen[r+","+c]?" done":"");t=PL[ch].e}
+ el.className=cl;el.innerHTML=t?"<i>"+t+"</i>":"";
+}
+function build(){
+ board.innerHTML="";board.style.setProperty("--n",N);cells=[];
+ for(var r=0;r<N;r++)for(var c=0;c<N;c++){var d=document.createElement("div");board.appendChild(d);cells.push(d);paint(r,c)}
+ pl=document.createElement("div");pl.className="pl";pl.textContent="👫";board.appendChild(pl);
+ place(true);
+}
+function place(now){
+ if(now){pl.style.transition="none"}
+ pl.style.transform="translate("+x*100+"%,"+y*100+"%)";
+ if(now){void pl.offsetWidth;pl.style.transition=""}
+}
+function hud(){
+ var h="",i,n=Object.keys(seen).length;
+ for(i=0;i<maxL;i++)h+=i<lives?"💗":"🖤";
+ $("hearts").innerHTML=h+"<small>hearts</small>";
+ $("places").innerHTML=n+" / "+need+"<small>places</small>";
+ $("keysChip").innerHTML="🔑 "+keys+"<small>keys</small>";
+ var left=lim-moves;
+ $("movesChip").innerHTML=left+"<small>moves left</small>";
+ $("fill").style.width=Math.max(0,left/lim*100)+"%";
+ $("bar").className="bar"+(left/lim<.2?" low":"");
+}
+function floatTxt(s,r,c){
+ var f=document.createElement("div");f.className="fl";f.textContent=s;
+ f.style.left=((c+.5)/N*100)+"%";f.style.top=(r/N*100)+"%";
+ board.appendChild(f);setTimeout(function(){f.remove()},950);
+}
+function anim(el,cls,ms){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);setTimeout(function(){el.classList.remove(cls)},ms)}
+
+/* movement */
+function move(dx,dy){
+ if(over||!inGame)return;
+ var nx=x+dx,ny=y+dy;
+ if(nx<0||ny<0||nx>=N||ny>=N){anim(board,"bonk",130);return}
+ var ch=G[ny][nx];
+ if(ch==="#"){anim(board,"bonk",130);sfx.bonk();return}
+ if(ch==="~"){setMsg("Deep water 🌊 Find the bridge to cross.");anim(board,"bonk",130);sfx.bonk();return}
+ if(ch==="G"){
+  if(keys<1){setMsg("The gate is locked 🚪 Find a key first.");anim(board,"bonk",130);sfx.bonk();return}
+  keys--;G[ny][nx]=".";paint(ny,nx);setMsg("Click! The gate opens 🔓");sfx.key();
+ }
+ x=nx;y=ny;moves++;
+ var fresh=true;
+ if(ch==="K"){keys++;G[y][x]=".";paint(y,x);setMsg("You found a key 🔑");sfx.key()}
+ else if(ch==="X"){
+  lives--;G[y][x]=".";paint(y,x);anim(pl,"hurt",400);anim(board,"shake",260);sfx.hurt();floatTxt("-1 💗",y,x);
+  setMsg(lives>0?"A snake! 🐍 You lost a heart. It slithers away.":"A snake bit you! 🐍");
+ }
+ else if(ch==="L"){
+  if(lives<maxL){lives++;G[y][x]=".";paint(y,x);setMsg("A warm heart 💗 You feel better.");sfx.heal();floatTxt("+1 💗",y,x)}
+  else setMsg("Hearts are full. Save this one for later 💗");
+ }
+ else if(PL[ch]){
+  var k=y+","+x;
+  if(!seen[k]){seen[k]=1;score+=PL[ch].h;paint(y,x);setMsg(PL[ch].t+" +"+PL[ch].h+" ⭐");sfx.place();floatTxt("+"+PL[ch].h+" ⭐",y,x)}
+ }
+ else if(ch==="O"&&portal[key(y,x)]){
+  var p=portal[key(y,x)];place();
+  setTimeout(function(){x=p[1];y=p[0];place(true);},120);
+  x=p[1];y=p[0];setMsg("Whoosh! 🌀 You jumped to the other portal.");sfx.port();fresh=false;
+  hud();checkEnd();return;
+ }
+ if(ch==="."||ch==="b")sfx.step();
+ place();hud();checkEnd();
+}
+function checkEnd(){
+ if(Object.keys(seen).length===need){win();return}
+ if(lives<=0){fail("You ran out of hearts.");return}
+ if(moves>=lim){fail("You ran out of moves.");return}
+}
+
+/* end screens */
+function btn(txt,cls,fn){var b=document.createElement("button");b.className="big "+(cls||"");b.textContent=txt;b.onclick=fn;return b}
+function showEnd(h,st,t,acts){
+ $("eh").textContent=h;$("es").innerHTML=st;$("et").textContent=t;
+ var a=$("ea");a.innerHTML="";acts.forEach(function(b){a.appendChild(b)});
+ var old=document.querySelectorAll(".cf");for(var i=0;i<old.length;i++)old[i].remove();
+ $("end").hidden=false;
+}
+function confetti(){
+ var cols=["#ff4d7e","#ffb02e","#8ed6f5","#9be37d","#c79bff"],e=$("end");
+ for(var i=0;i<44;i++){var d=document.createElement("div");d.className="cf";d.style.left=Math.random()*100+"%";d.style.background=cols[i%5];d.style.animationDuration=(2+Math.random()*2)+"s";d.style.animationDelay=Math.random()*.8+"s";e.appendChild(d)}
+}
+function fail(why){
+ over=true;sfx.lose();
+ setTimeout(function(){showEnd("Oh no! 😢","",why+" Try this level again.",[
+  btn("Try again","",function(){$("end").hidden=true;load(li)}),
+  btn("All levels","alt",showMenu)])},500);
+}
+function win(){
+ over=true;sfx.win();
+ var ratio=(lim-3)/L.opt,s=3;
+ if(moves>L.opt*1.15)s=2;
+ if(moves>L.opt*(1+(ratio-1)*.55))s=1;
+ var bonus=Math.max(0,lim-moves),lvl=score+bonus,last=li===LV.length-1;
+ if(lvl>(save.best[li]||0))save.best[li]=lvl;
+ if(s>(save.stars[li]||0))save.stars[li]=s;
+ if(!last&&save.unlocked<li+2)save.unlocked=li+2;
+ persist();
+ var tot=0;for(var k in save.best)tot+=save.best[k];
+ var starsH=stars(s).replace("☆","<s>★</s>").replace("☆","<s>★</s>");
+ var acts=last?[btn("Play again","",function(){$("end").hidden=true;start(0)}),btn("All levels","alt",showMenu)]
+  :[btn("Next level ▶","",function(){$("end").hidden=true;load(li+1)}),btn("Replay for more stars","alt",function(){$("end").hidden=true;load(li)}),btn("All levels","alt",showMenu)];
+ setTimeout(function(){
+  showEnd(last?"Adventure complete! 🎉":"Level "+(li+1)+" complete! 💕",starsH,
+   "Places +"+score+" · Moves bonus +"+bonus+" · Level score "+lvl+(last?". Total score "+tot+" ⭐":""),acts);
+  confetti();
+ },450);
+}
+
+/* input */
+document.addEventListener("keydown",function(e){
+ if(e.ctrlKey||e.metaKey||e.altKey||!inGame)return;
+ var m={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]}[e.key];
+ if(m){e.preventDefault();move(m[0],m[1])}
+ else if(e.key==="r"||e.key==="R"){load(li)}
+});
+function hold(sel,dx,dy){
+ var el=document.querySelector(sel),t1,t2;
+ function stop(){clearTimeout(t1);clearInterval(t2)}
+ el.addEventListener("pointerdown",function(e){e.preventDefault();move(dx,dy);stop();t1=setTimeout(function(){t2=setInterval(function(){move(dx,dy)},150)},320)});
+ ["pointerup","pointerleave","pointercancel"].forEach(function(v){el.addEventListener(v,stop)});
+}
+hold(".u",0,-1);hold(".d",0,1);hold(".l",-1,0);hold(".r",1,0);
+var tx=0,ty=0;
+board.addEventListener("touchstart",function(e){var t=e.changedTouches[0];tx=t.clientX;ty=t.clientY},{passive:true});
+board.addEventListener("touchend",function(e){
+ var t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;
+ if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;
+ if(Math.abs(dx)>Math.abs(dy))move(dx>0?1:-1,0);else move(0,dy>0?1:-1);
+},{passive:true});
+$("back").onclick=showMenu;
+$("rst").onclick=function(){load(li)};
+$("snd").onclick=function(){snd=!snd;this.textContent=snd?"🔊":"🔇"};
+$("play").onclick=function(){start(Math.min(save.unlocked,LV.length)-1)};
+drawMenu();
+</script>
+</body>
+</html>
